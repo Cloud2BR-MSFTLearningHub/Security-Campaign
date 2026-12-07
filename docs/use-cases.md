@@ -86,7 +86,7 @@ Defender for Cloud Apps](https://cloud2br-msftlearninghub.github.io/Defender-Set
 [Microsoft Sentinel](https://cloud2br-msftlearninghub.github.io/Sentinel-Setup-Overview/detection-and-response/analytics-rules/) for correlation with identity or data-access signals.
 
 **Implementation example:** Begin with one high-value data type, such as customer
-payment details. Run a [DLP](https://cloud2br-msftlearninghub.github.io/Purview-Setup-Overview/protection/data-loss-prevention/) policy in simulation for four weeks across Exchange,
+payment details. Run a [DLP](https://cloud2br-msftlearninghub.github.io/Purview-Setup-Overview/protection/data-loss-prevention/) policy in simulation for a supported duration across applicable Exchange,
 SharePoint, OneDrive, and Teams. Review every policy hit with the data owner,
 then extend the proven policy to managed Windows endpoints before considering
 broader SaaS controls.

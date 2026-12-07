@@ -39,7 +39,7 @@ markmap:
 - Are corporate devices enrolled and compliant?
     - No: establish device inventory, Intune enrollment, encryption, update rings, and antivirus baselines
 - Do personal devices need corporate data access?
-    - Yes: apply app protection, conditional access, and selective wipe rather than full device control
+    - Yes: evaluate app protection or device enrollment, Conditional Access, and selective wipe for supported platforms
 - Can unmanaged devices access regulated or sensitive data?
     - Yes: require a compliant device, restrict sessions, apply app protection, or block the access path
 - Are malware, ransomware, or suspicious-device alerts investigated?

@@ -9,9 +9,8 @@ Last updated: 2026-08-04
 
 ----------
 
-> Interactive Microsoft cloud security decision map. Customer conditions produce
-> an eligibility matrix, domain campaign tracks, and a phased implementation
-> roadmap linked to eight specialist Cloud2BR learning hubs.
+> Microsoft cloud security decision maps for customer discovery and planning,
+> linked to specialist Cloud2BR learning hubs.
 
 ```mermaid
 flowchart LR
@@ -24,10 +23,8 @@ flowchart LR
 
 ## Capabilities
 
-- Eight-condition guided assessment with explicit unknown states.
-- Deterministic and versioned recommendation catalog.
-- Executive summary, eligibility matrix, campaign tracks, and phased roadmap.
-- Local print, Markdown, and JSON exports with no backend persistence.
+- Five topic maps with discovery questions, evidence, and planning routes.
+- Use cases and phased implementation discussions.
 - Deep links to M365 E5/E7, Entra, Defender, Intune, Purview, Sentinel,
   Security Copilot, and Agent 365 guidance.
 

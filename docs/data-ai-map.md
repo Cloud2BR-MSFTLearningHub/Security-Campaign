@@ -4,7 +4,7 @@
 
 **What this covers:** Data discovery and classification (where is sensitive data and who knows it?), protection (preventing unauthorized access and exfiltration), governance (who can access what and with what approval?), and retention and audit (keeping data as long as required and proving who accessed it).
 
-**The security risk:** Data breaches are expensive. Average cost is $5M+ including investigation, notification, credit monitoring, and reputation damage. Regulatory penalties for health (HIPAA) or financial data (PCI) can double or triple that cost. And data theft is often the final goal of an attack: attackers compromise identity and endpoints specifically to reach and exfiltrate data.
+**The security risk:** Data breaches can incur investigation, notification, recovery, legal, and reputational costs. The impact depends on the incident, applicable obligations, and the organization. Data theft is often the goal of attacks on identities and endpoints.
 
 **Why AI and agents matter:** Copilots and agents can greatly improve business efficiency, but they need access to data. If an agent accesses company secrets, customer data, or financial records without proper boundaries, the business loses control over who can see what and why.
 
@@ -23,10 +23,10 @@
 | What the customer has | Why it matters | Security element to examine | Start with |
 | --- | --- | --- | --- |
 | **Microsoft 365 collaboration (Teams, SharePoint, Exchange)** | Teams messages and documents are often the most sensitive data in a business. They contain customer commitments, strategy, pricing, and personal information. File sharing is easy but over-sharing is common. | Sensitivity labels (which files need which label?), Data Loss Prevention (DLP) policies (prevent sending health records to personal email?), sharing controls (should anyone be able to share files externally?), retention (how long before old Teams messages are deleted?) | [Microsoft Purview sensitivity labels](https://cloud2br-msftlearninghub.github.io/Purview-Setup-Overview/overview/), DLP policies, and audit logs |
-| **Cloud databases and analytics platforms** | Databases hold operational data and often have sensitive values (credit cards, health records, user emails). Analytics platforms join multiple sources and may inadvertently combine sensitive data. Who can query databases and see results is often not governed. | Data discovery (can you find which databases hold sensitive data?), classification (which columns contain personally identifiable info or regulated data?), access governance (who can query databases and why?), suspicious query monitoring (bulk export attempts, privilege escalation queries) | Purview data map and Microsoft Defender for databases |
-| **Cloud storage (blob, S3, etc.) and file shares** | Storage often holds backups, archive data, raw logs, or files that were moved "temporarily" and forgotten. Public access misconfigurations expose data. Ransomware or malicious actors often target backups first. | Data discovery (find storage containing sensitive data), classification (tag files containing customer records or health data), public access assessment (is any storage accidentally world-readable?), retention policy (delete old backups safely and test recovery), immutable backups (prevent deletion/encryption by attackers) | Purview data map + Defender for Storage: find sensitive data, block public access, monitor for suspicious bulk operations |
+| **Cloud databases and analytics platforms** | Databases hold operational data and often have sensitive values (credit cards, health records, user emails). Analytics platforms join multiple sources and may inadvertently combine sensitive data. Who can query databases and see results is often not governed. | Data discovery, classification, access governance, and suspicious query monitoring | Supported discovery capabilities and Microsoft Defender for databases; review the [Purview governance transition](https://aka.ms/DG-Deprecation) |
+| **Cloud storage (blob, S3, etc.) and file shares** | Storage often holds backups, archive data, raw logs, or files that were moved "temporarily" and forgotten. Public access misconfigurations expose data. Ransomware or malicious actors often target backups first. | Data discovery, classification, public access assessment, retention, immutable backups, and recovery testing | Review supported data-security capabilities and Defender for Storage; validate coverage by source |
 | **SaaS applications** | Companies often use SaaS outside of IT (Shadow IT). Salesforce might hold customer data, Slack might hold strategy discussions, and SharePoint might hold IP. These apps often have different access controls and audit capabilities than Microsoft 365. | SaaS app inventory (which apps have access to company data?), data types in each app, access governance (who can access and from where?), audit trail (can you prove who accessed customer data and when?), data classification and DLP in each app | Purview SaaS app discovery and Microsoft Defender for Cloud Apps |
-| **Copilots and AI agents** | AI models learn from training data, and that training data can leak information. Agents have access to data and tools; if an agent is compromised, attackers can use it to access data and perform actions. If an agent isn't properly scoped, it might give answers based on customer data or trade secrets to users who shouldn't see them. | Agent data boundaries (which data sources can this agent access?), identity and permissions (what identity does the agent use, and does it have least privilege?), approval workflow (who approves agents accessing sensitive data?), monitoring and audit (who used the agent and what did they ask?), version control and rollback (can we revert if an agent misbehaves?) | Purview data governance + Entra workload identities + Sentinel audit logs: establish guardrails before AI agents access sensitive data |
+| **Copilots and AI agents** | Agents with excessive permissions or compromised identities can expose information or perform unintended actions. Model training and data-use terms vary by service and must be checked. | Agent data boundaries, identity and least privilege, approval, supported audit signals, versioning, and rollback | Purview data security, Entra identities, and supported monitoring: establish guardrails before deployment |
 | **Emails and messaging** | Email is often both evidence (used in eDiscovery for legal holds) and a risk vector (phishing, credential theft, data exfiltration). Data Loss Prevention can prevent sending credit cards to personal email or forwarding company secrets. | Retention policies (what email must be kept for legal holds, and for how long?), DLP rules (prevent sending PII or financial data outside the organization), audit logging (who forwarded this email, and when?), phishing and mail-flow rules (block suspicious sender patterns or attachment types) | Exchange Online and Purview retention and audit policies |
 | **Unstructured data on endpoints** | Laptops and desktops often hold sensitive files: proposals with pricing, customer contact lists, health records, financial data. Unencrypted devices lose data to theft. Lack of visibility means you cannot assess what's at risk. | Endpoint DLP (prevent copying sensitive files to USB drives or cloud storage), device encryption (bitlocker on Windows), data classification (what files on endpoints are sensitive?), data access auditing (who has copied sensitive files?) | Purview endpoint DLP + Intune device configuration |
 
@@ -47,15 +47,15 @@
 
 ---
 
-### 2. Are sensitivity labels and DLP policies tested in simulation before enforcement?
+### 2. Are sensitivity labels piloted and DLP policies tested before enforcement?
 
-**Why it matters:** DLP blocks activity. If a policy is too broad, it will block legitimate business work and frustrate users. If it's too narrow, it won't protect sensitive data. Testing first in report-only mode lets you see real-world impact before enforcement.
+**Why it matters:** DLP can block activity when configured to do so. If a policy is too broad, it can interrupt legitimate work. Test DLP in supported simulation mode and pilot labels separately before enforcement.
 
 **Common scenario:**
 DLP blocks sending any email with a credit card number. But legitimate business (customer billing confirmation, payment receipt) sends emails with card numbers. Without testing, the policy either fails (too broad) or users find workarounds (too narrow).
 
 **If no:**
-- Implement policies in report-only mode for 2-4 weeks.
+- Run DLP simulation for a supported duration and review results; pilot labels separately.
 - Review logs to see how many times the policy would have blocked legitimate activity.
 - Refine the policy (perhaps cardholder data is OK in certain contexts or to certain recipients).
 - Then enforce.
@@ -96,7 +96,7 @@ A finance agent is given access to all cost centers to provide budget reports. A
 - Define data boundaries (which databases, files, SaaS apps can the agent query?).
 - Use Entra workload identities so the agent has a least-privilege identity (not a shared admin account).
 - Require approval for sensitive actions (approve payments over $X, escalate to manager).
-- Log all agent activity in Sentinel. Review audit logs weekly.
+- Enable and review available audit signals for the chosen agent and connectors; route supported events to Sentinel where appropriate.
 - Implement versioning and rollback (can you revert if an agent misbehaves?).
 
 **If no:**

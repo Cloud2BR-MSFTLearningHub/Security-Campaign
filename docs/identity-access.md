@@ -21,7 +21,7 @@
 | What the customer has | Why it matters | Security element to examine | Start with |
 | --- | --- | --- | --- |
 | Microsoft 365 users, Azure users, guests, or SaaS users | These identities access company data and services every day. Weak authentication here creates immediate risk. | Authentication methods (MFA, passwordless), Conditional Access policies blocking risky sign-ins | [Microsoft Entra](https://cloud2br-msftlearninghub.github.io/Entra-Overview/implementation/tenant-setup-and-baseline/) tenant setup and MFA |
-| Hybrid Active Directory and Entra ID | Synchronization issues, password-hash exposure, or legacy protocols can become attack paths. | Directory sync quality, which protocols are allowed (disable NTLM and Kerberos on internet-facing servers), credential hygiene | Microsoft Entra hybrid identity and attack surface reduction |
+| Hybrid Active Directory and Entra ID | Synchronization issues, password-hash exposure, or legacy protocols can become attack paths. | Directory sync quality, protocol exposure and dependencies, credential hygiene; plan and test legacy protocol reduction | Microsoft Entra hybrid identity and attack surface reduction |
 | Administrators with standing access | Compromised admin accounts are the most damaging. Attackers spend effort compromising these accounts because the damage is unlimited. | Just-in-time elevation (PIM), access reviews, emergency access configuration, audit logging | Microsoft Entra ID Governance and Privileged Identity Management |
 | Third-party or line-of-business applications | Application identities (service principals) that run on behalf of users or services often have overly broad permissions. Secrets and certificates are frequently stolen or exposed. | Service principal inventory, OAuth permissions granted, secret and certificate lifecycle, Application registration details | Microsoft Entra workload identities and application governance |
 | Enterprise agents or AI tools | Agents act with a specific identity and access tools, data, and services on behalf of the business. This new capability must be governed from the start to prevent runaway access. | Agent identities, what tools and APIs agents can call, data boundaries, approval workflows, monitoring and audit | Microsoft Entra before broad agent rollout |
@@ -67,7 +67,7 @@
 **If yes:**
 
 - Implement Privileged Identity Management (PIM) to convert standing roles to time-bound, approved requests.
-- Define emergency-access (break-glass) accounts kept offline for disaster scenarios.
+- Establish and test monitored, cloud-only emergency-access accounts with independent phishing-resistant authentication; protect credentials and review [Microsoft's guidance](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access).
 
 **If no:**
 
@@ -83,7 +83,7 @@
 **If yes:**
 
 - Inventory all service principals and their permissions.
-- Implement application permissions (application owns the permission, not delegated from users).
+- Select least-privilege delegated or app-only permissions according to the access scenario; review consent and scope.
 - Monitor and rotate secrets/certificates.
 - For agents, establish clear governance: what data can they access, which APIs can they call, who approves changes.
 

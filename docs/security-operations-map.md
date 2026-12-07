@@ -4,7 +4,7 @@
 
 **What this covers:** Collecting security signals (logs, alerts, events) from across the environment, detecting threats (finding abnormal or malicious activity), investigating incidents (understanding the scope and impact), and automating response (containing threats before damage spreads).
 
-**The security risk:** If you cannot see what's happening in your environment, you cannot defend it. A sophisticated attacker can operate for 200+ days undetected before the organization notices data was stolen. Without automated response, incident handling takes hours or days (disable account, isolate device, reset passwords). With automation, response can happen in minutes.
+**The security risk:** Missing telemetry can delay detection and response. Detection and containment times vary by incident, coverage, staffing, and the safeguards applied to automation.
 
 <div class="map-flow" markdown>
 <div class="map-step"><strong>Which signals exist?</strong><span>Identity, endpoints, cloud, network, data, SaaS</span></div>
@@ -67,7 +67,7 @@
 - Plan to reduce gaps over time.
 
 **If comprehensive:**
-- Ensure retention is adequate (6-12 months minimum for forensics).
+- Set retention based on investigation needs, regulations, source coverage, and budget.
 - Model retention and egress costs; they can be significant.
 
 ---
@@ -186,4 +186,4 @@
 - **Phase 3 (90 days):** Build and test incident response playbooks. Define escalation and ownership. Implement automated containment (e.g., disable compromised account).
 - **Phase 4 (ongoing):** Expand to additional log sources (SaaS, databases). Improve detection quality and reduce false positives. Evaluate Security Copilot to accelerate investigation and reduce analyst workload.
 
-> **Outcome:** detect security threats in minutes instead of weeks, respond to contained incidents in minutes instead of hours, and keep analysts focused on high-value work instead of alert triage and manual reporting. The goal is to minimize time between attack and detection, and between detection and containment.
+> **Outcome:** improve detection and response capability with measurable objectives, clear ownership, and validated telemetry. Actual results vary by incident and operational readiness.
