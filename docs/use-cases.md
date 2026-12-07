@@ -3,9 +3,9 @@
 <details markdown>
 <summary>List of references</summary>
 
-- [Microsoft Defender for Office 365 overview](https://learn.microsoft.com/en-us/defender-office-365/defender-for-office-365)
+- [Microsoft Defender for Office 365 overview](https://learn.microsoft.com/en-us/defender-office-365/mdo-about)
 - [Report suspicious emails in Microsoft Defender for Office 365](https://learn.microsoft.com/en-us/defender-office-365/submissions-users-report-message-add-in-configure)
-- [Investigate phishing threats in Microsoft Defender for Office 365](https://learn.microsoft.com/en-us/defender-office-365/anti-phishing-investigate)
+- [Investigate phishing threats in Microsoft Defender for Office 365](https://learn.microsoft.com/en-us/defender-office-365/threat-explorer-investigate-delivered-malicious-email)
 - [Microsoft Purview data loss prevention](https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp)
 - [Learn about trainable classifiers](https://learn.microsoft.com/en-us/purview/classifier-learn-about)
 - [Learn about Endpoint DLP](https://learn.microsoft.com/en-us/purview/endpoint-dlp-learn-about)
