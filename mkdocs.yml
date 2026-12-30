@@ -42,8 +42,10 @@ markdown_extensions:
   - toc:
       permalink: true
 extra_css:
+  - assets/css/translation.css
   - assets/css/custom.css
 extra_javascript:
+  - assets/js/translation.js
   - assets/js/logo-link.js
   - assets/js/external-links.js
   - https://cdn.jsdelivr.net/npm/markmap-autoloader@0.17
